@@ -1,0 +1,658 @@
+<!--
+manit power singh
+2025/12/10
+final project
+clue
+-->
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://kit.fontawesome.com/677021cadf.js" crossorigin="anonymous"></script>
+</head>
+<script>
+
+    var moves = 0;
+    var playerOne = 592;
+    var playerTwo = 168;
+    var currentCell = playerOne;
+    var currentPlayer = 1;
+    var killer = [];
+    var acusableCards = ["1cp", "2cp", "3cp", "4cp", "5cp", "6cp", "1cw", "2cw", "3cw", "4cw", "5cw", "6cw", "1cr", "2cr", "3cr", "4cr", "5cr", "6cr", "7cr", "8cr", "9cr"];
+    const array = [
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0,
+        0, 0, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0,
+        1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0,
+        0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0,
+        0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0,
+        0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0,
+        0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0,
+        0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0,
+        0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0,
+        0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0
+    ];
+
+    
+    
+
+    function gameStart() {
+
+        createTable(array);
+        dealCards();
+        
+
+        document.getElementById("accuseButton").disabled = true;
+        document.getElementById(playerOne).style.backgroundColor = "blue";
+        document.getElementById(playerTwo).style.backgroundColor = "yellow";
+    }
+
+
+
+    function createTable(array) {
+
+        let theTable = document.getElementById('tableDisplay');
+        let idNumber = 0;
+        theTable.className = "boardTable";
+        for (let row = 0; row < 25; row++) {
+            const tr = document.createElement('tr');
+            for (let col = 0; col < 24; col++) {
+                const td = document.createElement('td');
+                td.id = idNumber;
+                td.className = "cell" + array[idNumber];
+                td.onclick = function () {
+                    changePosition(this.id);
+                };
+                td.textContent = "";
+                tr.appendChild(td);
+                idNumber++;
+            }
+            theTable.appendChild(tr);
+
+        }
+
+    }
+
+
+    function changePosition(theNewID) {
+        var nextCell = parseInt(theNewID);
+        var checkBoarder = document.getElementById(theNewID);
+
+        if (checkBoarder.classList.contains('cell1') && (nextCell == (currentCell + 1) || nextCell == (currentCell - 1) || nextCell == (currentCell - 24) || nextCell == (currentCell + 24)) && moves > 0) {
+
+            document.getElementById("textout").innerHTML = "";
+            document.getElementById(currentCell).style.backgroundColor = "";
+
+            if (currentPlayer == 1) {
+                checkBoarder.style.backgroundColor = "blue";
+                currentCell = nextCell;
+            }
+            else if (currentPlayer == 2) {
+                checkBoarder.style.backgroundColor = "yellow";
+                currentCell = nextCell;
+
+            }
+            moves--;
+        } else if (moves <= 0) {
+            document.getElementById("textout").innerHTML = "out of moves";
+        }
+        else {
+            document.getElementById("textout").innerHTML = "cant move here";
+        }
+
+        if (currentCell == 235 || currentCell == 342 || currentCell == 485 || currentCell == 468 || currentCell == 124 || currentCell == 546 || currentCell == 402 || currentCell == 139 || currentCell == 114 || currentCell == 153 || currentCell == 134 || currentCell == 348) {
+            document.getElementById("accuseButton").disabled = false;
+        }
+        else {
+            document.getElementById("accuseButton").disabled = true;
+        }
+
+
+        document.getElementById("movesLeftOut").innerHTML = moves;
+        console.log(currentCell);
+
+    }
+
+    document.addEventListener('keydown', function (event) {
+
+        switch (event.key) {
+
+            case 'ArrowUp':
+                changePosition(currentCell - 24);
+                break;
+            case 'ArrowDown':
+                changePosition(currentCell + 24);
+                break;
+            case 'ArrowLeft':
+                changePosition(currentCell - 1);
+                break;
+            case 'ArrowRight':
+                changePosition(currentCell + 1);
+                break;
+            default:
+                break;
+        }
+    });
+
+
+    function endTurn() {
+        document.getElementById("textout").innerHTML = "";
+        document.getElementById("suspectOut").innerHTML = "";
+        document.getElementById("rollButton").disabled = false;
+        document.getElementById("accuseButton").disabled = false;
+        if (currentPlayer == 1) {
+            playerOne = currentCell;
+            currentCell = playerTwo;
+            currentPlayer = 2;
+        }
+        else {
+            playerTwo = currentCell;
+            currentCell = playerOne
+            currentPlayer = 1;
+        }
+
+        isvisible = false;
+        document.getElementById("seeCards").innerHTML = "";
+    }
+
+    function dealCards() {
+
+        killer.push((Math.floor(Math.random() * 6) + 1) + "cp");
+        killer.push((Math.floor(Math.random() * 6) + 1) + "cw");
+        killer.push((Math.floor(Math.random() * 9) + 1) + "cr");
+
+
+        for (let i = 0; i < acusableCards.length; i++) {
+            if (acusableCards.includes(killer[i])) {
+                let remonveCard = acusableCards.indexOf(killer[i]);
+                acusableCards.splice(remonveCard, 1);
+            }
+
+        }
+
+
+
+        document.getElementById("textout1").innerHTML = killer[0];
+        document.getElementById("textout2").innerHTML = killer[1];
+        document.getElementById("textout3").innerHTML = killer[2];
+
+    }
+
+    var isvisible = false;
+    function showCards() {
+
+
+        if (!isvisible) {
+            let CardTable = "<table class = 'cardTableStyle'>";
+            CardTable += "<tr>";
+            for (let j = 0; j < 6; j++) {
+                CardTable += "<td>";
+                CardTable += "<img src=\"" + [j + 1] + "cp" + ".jpg" + "\" class = 'cardImg' >";
+                CardTable += "<br>"
+                CardTable += " <input type='radio' name='cardP' id =\"" + [j + 1] + "cp" + "\">";
+                CardTable += "</td>";
+
+            }
+            CardTable += "</tr>";
+            CardTable += "<tr>";
+            for (let j = 0; j < 6; j++) {
+                CardTable += "<td>";
+                CardTable += "<img src=\"" + [j + 1] + "cw" + ".jpg" + "\" class = 'cardImg' >";
+                CardTable += "<br>"
+                CardTable += " <input type='radio' name='cardW' id =\"" + [j + 1] + "cw" + "\">";
+                CardTable += "</td>";
+
+            }
+            CardTable += "</tr>";
+
+            if (currentCell == 348) {
+                CardTable += "<tr>";
+                for (let j = 0; j < 9; j++) {
+                    CardTable += "<td>";
+                    CardTable += "<img src=\"" + [j + 1] + "cr" + ".jpg" + "\" class = 'cardImg' >";
+                    CardTable += "<br>"
+                    CardTable += " <input type='radio' name='cardR' id =\"" + [j + 1] + "cr" + "\">";
+                    CardTable += "</td>";
+
+                }
+                CardTable += "</tr>";
+            }
+
+
+            CardTable += "</table>"
+            document.getElementById("seeCards").innerHTML = CardTable;
+            isvisible = true;
+        }
+        else {
+            isvisible = false;
+            document.getElementById("seeCards").innerHTML = "";
+        }
+
+
+
+
+    }
+
+    function getRadioButtonID(clikedBID) {
+        for (let i = 0; i < clikedBID.length; i++) {
+            if (clikedBID[i].checked) {
+                return clikedBID[i].id;
+            }
+        }
+    }
+
+    function accuse() {
+        document.getElementById("suspectOut").innerHTML = "";
+
+        for (let i = acusableCards.length - 1; i > 0; i--) {
+            const t = Math.floor(Math.random() * (i + 1));
+            [acusableCards[i], acusableCards[t]] = [acusableCards[t], acusableCards[i]];
+        }
+
+        let suspect = document.getElementsByName("cardP");
+        let weapon = document.getElementsByName("cardW");
+        let room = document.getElementsByName("cardR");
+
+        let suspectID = getRadioButtonID(suspect);
+        let weaponID = getRadioButtonID(weapon);
+        let roomID;
+
+
+
+
+        switch (currentCell) {
+            case 235:
+                roomID = "1cr"
+                break;
+            case 342:
+                roomID = "2cr"
+                break;
+            case 485:
+                roomID = "3cr"
+                break;
+            case 468:
+                roomID = "4cr"
+                break;
+            case 124:
+                roomID = "5cr"
+                break;
+            case 546:
+                roomID = "6cr"
+                break;
+            case 402:
+                roomID = "7cr"
+                break;
+            case 139:
+                roomID = "8cr"
+                break;
+            case 114:
+                roomID = "8cr"
+                break;
+            case 153:
+                roomID = "9cr"
+                break;
+            case 134:
+                roomID = "9cr"
+                break;
+            case 348:
+                roomID = getRadioButtonID(room);
+                break;
+        }
+
+        if (!suspectID) {
+            document.getElementById("suspectOut").innerHTML = "Please Select a Person"
+        }
+        else if (!weaponID) {
+            document.getElementById("suspectOut").innerHTML = "Please Select a Weapon"
+        }
+        else if (!roomID) {
+            document.getElementById("suspectOut").innerHTML = "Please Select a Room"
+        }
+        else {
+
+
+
+            for (let i = 0; i < acusableCards.length; i++) {
+                if (suspectID == acusableCards[i]) {
+                    document.getElementById("suspectOut").innerHTML = "The person is wrong"
+                    break;
+                }
+                if (weaponID == acusableCards[i]) {
+                    document.getElementById("suspectOut").innerHTML = "The weapon is wrong"
+                    break;
+                }
+                if (roomID == acusableCards[i]) {
+                    document.getElementById("suspectOut").innerHTML = "The room is wrong"
+                    break;
+                }
+            }
+
+
+            if (document.getElementById("suspectOut").innerHTML == "") {
+
+                if (currentCell == 348) {
+                    document.getElementById("suspectOut").innerHTML = "You Win";
+                }
+                else {
+                    document.getElementById("suspectOut").innerHTML = "Your conjecture seems to be right";
+                }
+
+            }
+            else if (document.getElementById("suspectOut").innerHTML != "" && currentCell == 348) {
+                document.getElementById("suspectOut").innerHTML = "you Lose";
+            }
+
+
+
+            document.getElementById("accuseButton").disabled = true;
+        }
+    }
+
+
+    function rollDice() {
+        var num1 = Math.floor(Math.random() * 6) + 1;
+        var num2 = Math.floor(Math.random() * 6) + 1;
+
+        switch (num1) {
+            case 1:
+                document.getElementById("dice1").className = "fa-solid fa-dice-one";
+                break;
+            case 2:
+                document.getElementById("dice1").className = "fa-solid fa-dice-two";
+                break;
+            case 3:
+                document.getElementById("dice1").className = "fa-solid fa-dice-three";
+                break;
+            case 4:
+                document.getElementById("dice1").className = "fa-solid fa-dice-four";
+                break;
+            case 5:
+                document.getElementById("dice1").className = "fa-solid fa-dice-five";
+                break;
+            case 6:
+                document.getElementById("dice1").className = "fa-solid fa-dice-six";
+                break;
+
+            default:
+                break;
+        }
+        switch (num2) {
+            case 1:
+                document.getElementById("dice2").className = "fa-solid fa-dice-one";
+                break;
+            case 2:
+                document.getElementById("dice2").className = "fa-solid fa-dice-two";
+                break;
+            case 3:
+                document.getElementById("dice2").className = "fa-solid fa-dice-three";
+                break;
+            case 4:
+                document.getElementById("dice2").className = "fa-solid fa-dice-four";
+                break;
+            case 5:
+                document.getElementById("dice2").className = "fa-solid fa-dice-five";
+                break;
+            case 6:
+                document.getElementById("dice2").className = "fa-solid fa-dice-six";
+                break;
+
+            default:
+                break;
+        }
+
+        moves = num1 + num2;
+        document.getElementById("movesLeftOut").innerHTML = moves;
+        document.getElementById("rollButton").disabled = true;
+    }
+
+
+
+</script>
+<style>
+    body {
+        background-image: url(backround.avif);
+        background-size: cover;
+    }
+
+    .boardTable {
+
+        position: absolute;
+        top: 39px;
+        left: 442px;
+
+
+    }
+
+    .clueBoardStyle {
+        position: absolute;
+        top: 10px;
+        left: 400px;
+        width: 700px;
+    }
+
+    .boardTable td {
+
+        width: 20px;
+        height: 20px;
+        border: 2px solid rgba(0, 0, 0, 0);
+    }
+
+    .DiceBoard {
+        position: absolute;
+        top: 20px;
+        left: 1110px;
+        width: 400px;
+    }
+
+    .fa-dice-one {
+        color: rgb(236, 224, 189);
+        font-size: 10ex;
+
+    }
+
+    .fa-dice-two {
+        color: rgb(236, 224, 189);
+        font-size: 10ex;
+    }
+
+    .fa-dice-three {
+        color: rgb(236, 224, 189);
+        font-size: 10ex;
+    }
+
+    .fa-dice-four {
+        color: rgb(236, 224, 189);
+        font-size: 10ex;
+    }
+
+    .fa-dice-five {
+        color: rgb(236, 224, 189);
+        font-size: 10ex;
+    }
+
+    .fa-dice-six {
+        color: rgb(236, 224, 189);
+        font-size: 10ex;
+    }
+
+    .theDice {
+        position: absolute;
+        top: 100px;
+        left: 1220px;
+    }
+
+    .cardImg {
+        width: 100px;
+
+    }
+
+    .cardTableStyle {
+        position: absolute;
+        top: 100px;
+        left: 420px;
+    }
+
+    .cardTableStyle td {
+        background-color: bisque;
+        position: relative;
+        text-align: center;
+        border: 2px solid rgb(0, 0, 0);
+        z-index: 10;
+    }
+
+
+    form {
+        color: rgb(255, 255, 255);
+        font-weight: bolder;
+        text-align: center;
+        width: 400px;
+        position: absolute;
+        top: 300px;
+        left: 1110px;
+        z-index: 20;
+
+    }
+
+    .movesOutStyle {
+        position: absolute;
+        top: 180px;
+        left: 1308px;
+        color: bisque;
+    }
+
+    .outTextStyle {
+        position: absolute;
+        top: 200px;
+        left: 1275px;
+        color: bisque;
+    }
+
+    .suspectOutStyle {
+        position: absolute;
+        top: 230px;
+        left: 1250px;
+        color: bisque;
+    }
+
+    .rulePaperStyle {
+        position: absolute;
+        top: 10px;
+        left: -120px;
+        z-index: 5;
+        width: 650px;
+
+    }
+
+    .Rules {
+        position: absolute;
+        top: 100px;
+        left: 50px;
+        z-index: 5;
+        color: rgb(123, 4, 4);
+        font-style: italic;
+        font-weight: bold;
+
+    }
+    .theanswers{
+        position: absolute;
+        top: 700px;
+        left: 50px;
+    }
+</style>
+
+<body onload="gameStart()">
+
+
+
+   
+
+    <img class="rulePaperStyle" src="rulePaper.webp">
+    <img class="clueBoardStyle" src="clueBoard.png">
+    <img class="DiceBoard" src="DiceBoard.png">
+    <span id="tableDisplay"></span>
+    <br>
+
+    <form>
+        <fieldset>
+            <legend>Action Board</legend>
+
+            <input id="rollButton" type="button" value="roll Dice" onclick="rollDice()">
+            <br><br><br>
+            <input type="button" value="viewCards" onclick="showCards()">
+            <input id="accuseButton" type="button" value="Accuse" onclick="accuse()">
+            <br><br><br>
+            <input type="button" value="End Turn" onclick="endTurn()">
+        </fieldset>
+
+    </form>
+    <div class="theDice">
+        <i class="fa-solid fa-dice-six" id="dice1"></i>
+        <i class="fa-solid fa-dice-six" id="dice2"></i>
+    </div>
+    <span class="movesOutStyle" id="movesLeftOut"></span>
+    <span class="outTextStyle" id="textout"></span>
+
+    <div id="playerCards"></div>
+    <div id="seeCards"></div>
+
+    <div class="theanswers">
+        <span id="textout1"></span>
+        <span id="textout2"></span>
+        <span id="textout3"></span>
+    </div>
+    <span class="suspectOutStyle" id="suspectOut"></span>
+
+    <div class="Rules">
+        <p>
+            . you roll dice at the start of turn to move. <br><br>
+
+            . you can view cards at any time. <br><br>
+
+            . you must be in a room to make an acusation. <br><br>
+
+            . you can enter a room only through an open door. <br><br>
+
+            . you select a person and a weapon, the room <br>
+            you are in is selected for your acusation. <br><br>
+
+            . After an acusation you will be told one clue and <br>
+            only one clue, even if all items selected are wrong. <br><br>
+
+            . after you have found the person, weapon and <br>
+            room by elemination. you can go down the stairs <br>
+            and make an acusation to win.<br><br>
+
+            .if you wish to cheat the answers are hidden <br>
+            at the bottom left corner of the screen.<br><br>
+
+            cp = person, cw = weapon, cr = room
+
+        </p>
+    </div>
+
+
+
+
+   
+</body>
+
+</html>
